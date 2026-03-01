@@ -1,0 +1,10 @@
+node_modules/
+client/node_modules/
+dist/
+client/dist/
+certs/
+data/
+.env
+*.log
+*.pid
+.DS_Store

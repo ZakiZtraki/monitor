@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* xterm.js container */
+.xterm-container {
+  @apply w-full h-full overflow-hidden;
+}
+
+.xterm-container .xterm {
+  padding: 8px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #161b22; }
+::-webkit-scrollbar-thumb { background: #30363d; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #58a6ff40; }
+
+/* Smooth focus rings */
+button:focus-visible, input:focus-visible {
+  @apply outline-none ring-2 ring-terminal-accent ring-offset-2 ring-offset-terminal-bg;
+}

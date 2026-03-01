@@ -1,0 +1,33 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+    volumes:
+      - ./data:/app/data          # user database (persisted)
+      - ./certs:/app/certs:ro     # TLS certs (read-only inside container)
+    networks:
+      - internal
+    # No ports exposed directly — nginx is the only entry point
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      - app
+    networks:
+      - internal
+      - external
+
+networks:
+  internal:
+    internal: true   # app ↔ nginx only; no external access to :3000
+  external: {}
